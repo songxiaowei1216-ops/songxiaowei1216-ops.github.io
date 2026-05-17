@@ -1,0 +1,658 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { coreProjects, secondaryProjects, labProjects, lightProjects } from '../data/projects';
+---
+
+<Base>
+  <Nav />
+
+  <!-- ═══════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════ -->
+  <section class="hero" id="home">
+    <!-- Ambient orbs -->
+    <div class="orb orb-purple" style="width:600px;height:600px;top:-100px;left:-150px;opacity:0.5;"></div>
+    <div class="orb orb-magenta" style="width:400px;height:400px;top:200px;right:-80px;opacity:0.35;"></div>
+
+    <div class="container hero-inner">
+      <div class="hero-content fade-up">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>体验设计 · AI · Vibe Coding</span>
+          <span class="eyebrow-dot"></span>
+        </div>
+
+        <h1 class="hero-title">
+          我设计<span class="grad-text">AI产品体验</span><br />
+          也让代码成为<span class="grad-text">设计语言</span>
+        </h1>
+
+        <p class="hero-desc fade-up delay-2">
+          宋晓伟 · 体验设计师 · 2027届校招生<br />
+          TikTok Design Platform / 滴滴出行 设计实习生<br />
+          湖南大学产品体验设计方向 硕士在读
+        </p>
+
+        <div class="hero-actions fade-up delay-3">
+          <a href="#work" class="btn btn-primary">
+            查看作品
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </a>
+          <a href="#contact" class="btn btn-outline">联系我</a>
+        </div>
+      </div>
+
+      <!-- Floating stats -->
+      <div class="hero-stats fade-up delay-4">
+        <div class="stat-card">
+          <span class="stat-num grad-text">3</span>
+          <span class="stat-label">大厂实习经历</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num grad-text">80+</span>
+          <span class="stat-label">需求独立落地</span>
+        </div>
+        <div class="stat-num-row">
+          <div class="stat-card">
+            <span class="stat-num grad-text">1400万</span>
+            <span class="stat-label">销售额贡献</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num grad-text">100+</span>
+            <span class="stat-label">累计获奖</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-hint fade-up delay-5">
+      <span>向下探索</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       ABOUT
+  ═══════════════════════════════════════════ -->
+  <section id="about">
+    <div class="container about-grid">
+      <div class="about-left">
+        <p class="section-label">关于我</p>
+        <h2>设计是我的<br /><span class="grad-text">语言与工具</span></h2>
+      </div>
+      <div class="about-right">
+        <p class="about-lead">
+          我相信，真正好的 AI 产品体验应该让用户感受到的不是「工具」，而是「伙伴」。在字节做 B 端 AI 工具时，我在想如何让分析师从繁琐数据里解脱出来；在滴滴做 C 端时，我在想怎么让司机师傅少看几步就能接到更多好单。
+        </p>
+        <p>
+          我有一个让我和很多设计师不同的习惯：我用 Vibe Coding 验证自己的设计假设。交互是否合理，不只靠原型——我会直接写出来跑起来看。这让我能更深地和产品、工程师对话，也让我的设计方案更有落地说服力。
+        </p>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <span class="skill-label">设计能力</span>
+            <div class="skill-tags">
+              <span class="tag tag-purple">交互设计</span>
+              <span class="tag tag-purple">用户研究</span>
+              <span class="tag tag-purple">设计系统</span>
+              <span class="tag tag-purple">AI体验设计</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <span class="skill-label">工程能力</span>
+            <div class="skill-tags">
+              <span class="tag tag-blue">Vibe Coding</span>
+              <span class="tag tag-blue">React / HTML</span>
+              <span class="tag tag-blue">Cursor / Figma</span>
+              <span class="tag tag-blue">AIGC</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <span class="skill-label">教育背景</span>
+            <div class="skill-tags">
+              <span class="tag tag-magenta">湖南大学 硕士</span>
+              <span class="tag tag-magenta">工业设计全国第一</span>
+              <span class="tag tag-magenta">山东大学 本科</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pub-card">
+          <div class="pub-icon">📄</div>
+          <div>
+            <p class="pub-title">《重塑设计教育生态：AI时代国际设计教育发展趋势分析》</p>
+            <p class="pub-meta">二作 · 受北京大学祝帅教授邀请 · 与湖大张朵朵、何人可教授合作</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ═══════════════════════════════════════════
+       WORK
+  ═══════════════════════════════════════════ -->
+  <section id="work">
+    <div class="container">
+      <p class="section-label">作品集</p>
+      <div class="work-header">
+        <h2>设计项目</h2>
+        <div class="work-filter" id="work-filter">
+          <button class="filter-btn active" data-filter="all">全部</button>
+          <button class="filter-btn" data-filter="core">核心案例</button>
+          <button class="filter-btn" data-filter="secondary">辅助案例</button>
+        </div>
+      </div>
+
+      <!-- Core 3 -->
+      <div class="projects-group" id="projects-grid">
+        <div class="core-grid">
+          {coreProjects.map((p, i) => (
+            <div class={`core-item ${i === 0 ? 'core-featured' : ''}`}>
+              <ProjectCard project={p} size={i === 0 ? 'large' : 'medium'} />
+            </div>
+          ))}
+        </div>
+
+        <!-- Secondary 2 -->
+        <div class="secondary-grid" data-tier="secondary">
+          {secondaryProjects.map(p => (
+            <ProjectCard project={p} size="medium" />
+          ))}
+        </div>
+
+        <!-- Light cards -->
+        <div class="light-row">
+          <p class="light-label">校企研究项目</p>
+          <div class="light-grid">
+            {lightProjects.map(p => (
+              <div class="light-card card">
+                <div class="light-card-inner">
+                  <div>
+                    <div class="light-tags">
+                      {p.tags.map(t => <span class="tag tag-gray">{t}</span>)}
+                    </div>
+                    <h4 class="light-title">{p.title}</h4>
+                    <p class="light-desc">{p.description}</p>
+                  </div>
+                  <span class="light-period">{p.period}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ═══════════════════════════════════════════
+       LAB
+  ═══════════════════════════════════════════ -->
+  <section id="lab">
+    <div class="container">
+      <p class="section-label">实验室</p>
+      <div class="lab-header">
+        <h2>Vibe Coding &amp; <span class="grad-text">AI 探索</span></h2>
+        <p class="lab-desc">设计不止于视觉，我用代码验证交互假设，用 AI 工作流重构设计流程。这里是我在字节 Vibe Coding 实践与 AI 产品设计探索的合集。</p>
+      </div>
+
+      <div class="lab-grid">
+        {labProjects.map(p => (
+          <div class="lab-card card">
+            <div class="lab-cover" style={`background: ${p.coverGradient}`}>
+              <div class="cover-grid"></div>
+              <div class="lab-cover-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(160,128,255,0.8)" stroke-width="1.5"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
+              </div>
+            </div>
+            <div class="lab-body">
+              <div class="card-tags" style="margin-bottom:8px">
+                {p.tags.map(t => <span class="tag tag-purple">{t}</span>)}
+              </div>
+              <h3 class="card-title">{p.title}</h3>
+              <p style="font-size:13px;color:var(--text-secondary);margin:8px 0 0;line-height:1.6">{p.description}</p>
+              <div class="lab-footer">
+                <span class="card-period">{p.period}</span>
+                <span class="tag tag-purple" style="font-size:10px">进行中</span>
+              </div>
+            </div>
+          </div>
+        ))}
+
+        <!-- Vibe Coding method card -->
+        <div class="lab-method-card card">
+          <div class="method-inner">
+            <div class="method-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--magenta-light)" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3 style="font-size:1rem;margin:12px 0 8px">Vibe Coding 方法论</h3>
+            <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">
+              用自然语言驱动代码生成，把交互原型从「静态截图」变成「可运行的实验」。在字节实习期间，我用这套方法在 48 小时内验证了 AI 混合输入的可行性，省去了来回 review 的沟通成本。
+            </p>
+            <div class="method-tags" style="display:flex;gap:6px;margin-top:14px;flex-wrap:wrap">
+              <span class="tag tag-magenta">Cursor</span>
+              <span class="tag tag-magenta">Claude</span>
+              <span class="tag tag-magenta">快速原型</span>
+              <span class="tag tag-magenta">设计 × 工程</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ═══════════════════════════════════════════
+       CONTACT
+  ═══════════════════════════════════════════ -->
+  <section id="contact">
+    <div class="orb orb-blue" style="width:500px;height:500px;bottom:-100px;right:-100px;opacity:0.3;position:absolute;"></div>
+    <div class="container contact-inner">
+      <p class="section-label">联系我</p>
+      <h2>期待与你<span class="grad-text">共事</span></h2>
+      <p class="contact-desc">
+        2027届校招生，现于字节跳动实习中，期待全职 offer。<br />
+        欢迎大厂产品设计团队联系，也欢迎一起聊 AI 设计与 Vibe Coding。
+      </p>
+
+      <div class="contact-cards">
+        <a href="mailto:1870617840@qq.com" class="contact-card card">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--purple-light)" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+          <div>
+            <p class="contact-card-label">邮箱</p>
+            <p class="contact-card-val">1870617840@qq.com</p>
+          </div>
+        </a>
+        <a href="tel:15942694360" class="contact-card card">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--magenta-light)" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3-8.63A2 2 0 0 1 3.73 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <div>
+            <p class="contact-card-label">电话</p>
+            <p class="contact-card-val">159 4269 4360</p>
+          </div>
+        </a>
+        <a href="/resume.pdf" target="_blank" class="contact-card card">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue-light)" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <div>
+            <p class="contact-card-label">简历</p>
+            <p class="contact-card-val">下载 PDF →</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 宋晓伟 · 体验设计</span>
+      <span class="footer-mid">湖南大学 · 2027届校招生</span>
+      <span>Built with Astro · GitHub Pages</span>
+    </div>
+  </footer>
+</Base>
+
+<!-- ═══════════════════════════════════════════
+     STYLES
+═══════════════════════════════════════════ -->
+<style>
+/* ── Hero ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 120px 0 80px;
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4rem;
+  align-items: center;
+}
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+.eyebrow-dot {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--purple);
+}
+.hero-title {
+  margin-bottom: 1.5rem;
+  line-height: 1.08;
+}
+.hero-desc {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.9;
+  margin-bottom: 2.5rem;
+}
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Stats */
+.hero-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  text-align: center;
+  min-width: 130px;
+}
+.stat-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.stat-label {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  font-family: var(--font-display);
+}
+.stat-num-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  letter-spacing: 0.1em;
+}
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--purple), transparent);
+  animation: scrollAnim 1.8s ease-in-out infinite;
+}
+@keyframes scrollAnim {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  50%  { transform: scaleY(1); transform-origin: top; }
+  51%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ── About ── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+.about-left h2 { line-height: 1.2; }
+.about-right { display: flex; flex-direction: column; gap: 1.2rem; }
+.about-lead {
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  line-height: 1.8;
+}
+.skills-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.skill-group { display: flex; flex-direction: column; gap: 8px; }
+.skill-label {
+  font-size: 11px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.pub-card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 18px;
+  background: rgba(124,92,252,0.06);
+  border: 1px solid rgba(124,92,252,0.2);
+  border-radius: var(--radius-md);
+}
+.pub-icon { font-size: 1.2rem; flex-shrink: 0; }
+.pub-title { font-size: 13px; color: var(--text-primary); font-weight: 500; line-height: 1.5; }
+.pub-meta { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+/* ── Work ── */
+.work-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.work-filter {
+  display: flex;
+  gap: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 4px;
+}
+.filter-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 18px;
+  border-radius: 100px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-btn.active {
+  background: var(--grad-brand);
+  color: #fff;
+}
+.filter-btn:hover:not(.active) { color: var(--text-primary); }
+
+.core-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.secondary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 3rem;
+}
+
+/* Light */
+.light-row { margin-top: 1rem; }
+.light-label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+.light-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.light-card { padding: 0; }
+.light-card-inner {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  height: 100%;
+}
+.light-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.light-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+.light-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-top: 6px; }
+.light-period { font-size: 11px; color: var(--text-muted); font-family: var(--font-display); }
+
+/* ── Lab ── */
+.lab-header { margin-bottom: 3rem; }
+.lab-desc { color: var(--text-secondary); max-width: 560px; margin-top: 0.8rem; }
+.lab-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+}
+.lab-card { display: flex; flex-direction: column; }
+.lab-cover {
+  height: 140px;
+  position: relative;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lab-cover-icon { position: relative; z-index: 1; }
+.lab-body {
+  flex: 1;
+  padding: 18px 20px 16px;
+}
+.lab-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.lab-method-card {
+  background: linear-gradient(135deg, rgba(224,62,140,0.08) 0%, rgba(124,92,252,0.08) 100%);
+  border-color: rgba(224,62,140,0.2);
+}
+.lab-method-card:hover { border-color: rgba(224,62,140,0.4); }
+.method-inner { padding: 24px; }
+.method-icon {
+  width: 48px; height: 48px;
+  background: rgba(224,62,140,0.1);
+  border: 1px solid rgba(224,62,140,0.2);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Contact ── */
+.contact-inner { position: relative; z-index: 1; }
+.contact-desc {
+  color: var(--text-secondary);
+  margin: 1rem 0 2.5rem;
+  line-height: 1.9;
+}
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 22px;
+  text-decoration: none;
+  color: inherit;
+}
+.contact-card-label { font-size: 11px; color: var(--text-muted); font-family: var(--font-display); }
+.contact-card-val { font-size: 14px; color: var(--text-primary); font-weight: 500; margin-top: 2px; }
+
+/* ── Footer ── */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 0;
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+}
+.footer-mid { color: var(--text-muted); opacity: 0.6; }
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-stats { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; }
+  .stat-card { min-width: 0; flex: 1; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .core-grid { grid-template-columns: 1fr 1fr; }
+  .lab-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .core-grid { grid-template-columns: 1fr; }
+  .secondary-grid { grid-template-columns: 1fr; }
+  .light-grid { grid-template-columns: 1fr; }
+  .contact-cards { grid-template-columns: 1fr; }
+  .lab-grid { grid-template-columns: 1fr; }
+  .footer-inner { flex-direction: column; gap: 6px; text-align: center; }
+}
+</style>
+
+<script>
+// Filter buttons
+const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    // Future: filter logic
+  });
+});
+</script>

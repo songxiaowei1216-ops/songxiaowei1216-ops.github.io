@@ -1,0 +1,197 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+  size?: 'large' | 'medium' | 'small';
+}
+const { project: p, size = 'medium' } = Astro.props;
+
+const statusLabel = { live: '已上线', wip: '进行中', research: '研究项目' };
+const statusColor = { live: 'cyan', wip: 'purple', research: 'gray' };
+---
+
+<a
+  href={p.slug ? `/work/${p.slug}` : '#'}
+  class={`project-card card size-${size}`}
+  data-tier={p.tier}
+>
+  <!-- Cover -->
+  <div class="card-cover" style={`background: ${p.coverGradient}`}>
+    <div class="cover-grid"></div>
+    <!-- Status badge -->
+    <div class={`cover-badge tag tag-${statusColor[p.status]}`}>
+      <span class="status-dot"></span>
+      {statusLabel[p.status]}
+    </div>
+    <!-- Company -->
+    <div class="cover-company">{p.company}</div>
+  </div>
+
+  <!-- Body -->
+  <div class="card-body">
+    <div class="card-tags">
+      {p.tags.slice(0, 3).map(t => (
+        <span class={`tag tag-${p.companyColor}`}>{t}</span>
+      ))}
+    </div>
+
+    <h3 class="card-title">{p.title}</h3>
+    <p class="card-subtitle">{p.subtitle}</p>
+
+    {p.metrics && size !== 'small' && (
+      <ul class="card-metrics">
+        {p.metrics.slice(0, 2).map(m => (
+          <li><span class="metric-dot">▸</span>{m}</li>
+        ))}
+      </ul>
+    )}
+
+    <div class="card-footer">
+      <span class="card-period">{p.period}</span>
+      {p.hasDemo && (
+        <span class="demo-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          交互 Demo
+        </span>
+      )}
+    </div>
+  </div>
+</a>
+
+<style>
+.project-card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Cover */
+.card-cover {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.size-large .card-cover { height: 280px; }
+.size-small  .card-cover { height: 140px; }
+
+.cover-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(120,100,220,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120,100,220,0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.cover-badge {
+  position: absolute;
+  top: 14px; right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.status-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
+.cover-company {
+  position: absolute;
+  bottom: 14px; left: 16px;
+  font-size: 11px;
+  font-family: var(--font-display);
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.04em;
+}
+
+/* Body */
+.card-body {
+  flex: 1;
+  padding: 20px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+.size-large .card-title { font-size: 1.2rem; }
+
+.card-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.card-metrics {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 2px;
+}
+.card-metrics li {
+  font-size: 12px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  line-height: 1.4;
+}
+.metric-dot {
+  color: var(--purple-light);
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.card-period {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+}
+
+.demo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font-display);
+  color: var(--magenta-light);
+  background: rgba(224,62,140,0.1);
+  border: 1px solid rgba(224,62,140,0.2);
+  padding: 3px 10px;
+  border-radius: 100px;
+}
+</style>

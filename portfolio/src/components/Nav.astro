@@ -1,0 +1,111 @@
+---
+const links = [
+  { label: '关于', href: '#about' },
+  { label: '作品', href: '#work' },
+  { label: 'Lab', href: '#lab' },
+  { label: '联系', href: '#contact' },
+];
+---
+<nav class="nav" id="nav">
+  <div class="nav-inner container">
+    <a href="/" class="nav-logo">
+      <span class="logo-mark">S</span>
+      <span class="logo-name">宋晓伟</span>
+    </a>
+    <ul class="nav-links">
+      {links.map(l => (
+        <li><a href={l.href} class="nav-link">{l.label}</a></li>
+      ))}
+    </ul>
+    <a href="/resume.pdf" class="btn btn-outline btn-sm" target="_blank">
+      简历 PDF
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+    </a>
+  </div>
+</nav>
+
+<style>
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 18px 0;
+  transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
+}
+.nav.scrolled {
+  background: rgba(8,8,16,0.85);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 1px 0 rgba(120,100,220,0.15);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.logo-mark {
+  width: 32px; height: 32px;
+  background: var(--grad-brand);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+  color: #fff;
+}
+.logo-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  margin: 0 auto;
+}
+.nav-link {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 2px;
+  background: var(--grad-brand);
+  border-radius: 1px;
+  transform: scaleX(0);
+  transition: transform 0.25s;
+}
+.nav-link:hover { color: var(--text-primary); }
+.nav-link:hover::after { transform: scaleX(1); }
+.btn-sm {
+  padding: 8px 18px;
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+}
+</style>
+
+<script>
+const nav = document.getElementById('nav')!;
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+</script>
